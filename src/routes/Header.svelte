@@ -1,17 +1,30 @@
 <script>
 	import logo from '$lib/sammy.svg';
+
+	let menuOpen = false;
+	const closeMenu = () => (menuOpen = false);
 </script>
+
+<svelte:window on:keydown={(e) => e.key === 'Escape' && closeMenu()} />
 
 <nav class="mainNav">
 	<div class="mainNav__logo"><a href="/" class="logo"><img src={logo} alt="sammy" />SAMMY</a></div>
-	<div class="mainNav__links">
+	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+	<div class="mainNav__links" class:open={menuOpen} id="main-menu" on:click={closeMenu}>
 		<a href="#projects" class="mainNav__link">Projects</a>
-		<a href="#language" class="mainNav__link">life</a>
+		<a href="#language" class="mainNav__link">Languages</a>
 		<a href="https://t.me/smllmy" class="mainNav__link">Contacts</a>
 		<a href="#about" class="mainNav__link">About</a>
 	</div>
-	<div class="mainNav__icon">
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+	<button
+		class="mainNav__icon"
+		type="button"
+		aria-label="Menu"
+		aria-expanded={menuOpen}
+		aria-controls="main-menu"
+		on:click={() => (menuOpen = !menuOpen)}
+	>
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
 			<g data-name="Layer 2" fill="#9197AE">
 				<g data-name="menu-2">
 					<rect width="24" height="24" transform="rotate(180 12 12)" opacity="0" />
@@ -22,7 +35,7 @@
 				</g>
 			</g>
 		</svg>
-	</div>
+	</button>
 </nav>
 
 <style>
@@ -37,15 +50,16 @@
 		color: inherit;
 		box-sizing: border-box;
 	}
-	*:focus {
-		outline: 0;
+	*:focus-visible {
+		outline: 2px solid #637498;
+		outline-offset: 2px;
 	}
 
 	.mainNav {
 		width: 100%;
 		height: 110px;
 		position: absolute;
-		z-index: 1;
+		z-index: 20;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -71,6 +85,21 @@
 	@media screen and (max-width: 799px) {
 		.mainNav__links {
 			display: none;
+			position: absolute;
+			top: 85px;
+			right: 20px;
+			flex-direction: column;
+			gap: 14px;
+			padding: 18px 20px;
+			background: #f5f7fa;
+			border-radius: 8px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		}
+		.mainNav__links.open {
+			display: flex;
+		}
+		.mainNav__links .mainNav__link {
+			margin-left: 0;
 		}
 	}
 	.mainNav__link {
@@ -92,12 +121,10 @@
 	}
 
 	.mainNav__icon {
-		background-image: url($lib/menu-regular-24.png);
 		width: 32px;
 		height: 32px;
-		background-size: contain;
-		background-repeat: no-repeat;
-		background-position: center;
+		background: none;
+		cursor: pointer;
 		display: none;
 	}
 	@media screen and (max-width: 799px) {

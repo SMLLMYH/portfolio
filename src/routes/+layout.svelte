@@ -1,6 +1,8 @@
 <script>
 	import './styles.css';
 	import Header from './Header.svelte';
+
+	const year = new Date().getFullYear();
 </script>
 
 <div class="app">
@@ -12,7 +14,7 @@
 
 	<footer>
 		<div class="end-text">
-			<p>Copyright C @2023. All rights reserved. design by x</p>
+			<p>Copyright &copy; {year}. All rights reserved. design by x</p>
 		</div>
 	</footer>
 </div>

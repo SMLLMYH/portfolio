@@ -4,34 +4,78 @@
 	import chewata from '$lib/chewata.jpg';
 	import fact from '$lib/fact.jpg';
 	import vici from '$lib/vici.jpg';
+
+	let socialOpen = false;
+	// Mouse opens on hover; touch and keyboard use the button.
+	const hover = (e: PointerEvent, open: boolean) => {
+		if (e.pointerType === 'mouse') socialOpen = open;
+	};
+	const toggleSocial = (e: MouseEvent) => {
+		socialOpen = (e as PointerEvent).pointerType === 'mouse' || !socialOpen;
+	};
 </script>
 
+<svelte:head>
+	<title>Samuel A. Haile | Web Developer</title>
+	<meta
+		name="description"
+		content="Portfolio of Samuel Alemayehu Haile, a web developer based in Adama, Ethiopia."
+	/>
+</svelte:head>
+
 <!-- floating button -->
-<div class="floating">
-	<a class="bg_links social github" href="https://www.github.com" target="_blank">
+<!-- svelte-ignore a11y-no-static-element-interactions -->
+<div
+	class="floating"
+	class:open={socialOpen}
+	on:pointerenter={(e) => hover(e, true)}
+	on:pointerleave={(e) => hover(e, false)}
+>
+	<a
+		class="bg_links social github"
+		href="https://github.com/SMLLMYH"
+		target="_blank"
+		aria-label="GitHub"
+	>
 		<span class="icon"></span>
 	</a>
-	<a class="bg_links social instagram" href="https://www.instagram.com" target="_blank">
+	<a
+		class="bg_links social instagram"
+		href="https://www.instagram.com"
+		target="_blank"
+		aria-label="Instagram"
+	>
 		<span class="icon"></span>
 	</a>
-	<a class="bg_links social telegram" href="https://t.me/smllmyh" target="_blank">
+	<a
+		class="bg_links social telegram"
+		href="https://t.me/smllmy"
+		target="_blank"
+		aria-label="Telegram"
+	>
 		<span class="icon"></span>
 	</a>
-	<a class="bg_links logo"></a>
+	<button
+		class="bg_links logo"
+		type="button"
+		aria-label="Social links"
+		aria-expanded={socialOpen}
+		on:click={toggleSocial}
+	></button>
 </div>
 <!-- floating button end -->
 
 <!-- landing page -->
 <div class="person">
 	<div class="gradient-border"><img src={person} alt="sammy" /></div>
-	<main class="container">
+	<div class="container">
 		<p>Hello 👋 I'm</p>
 		<section class="animation">
 			<div class="first"><div>SAMUEL A. HAILE</div></div>
 			<div class="second"><div>Web Developer</div></div>
 			<div class="third"><div>Frontender</div></div>
 		</section>
-	</main>
+	</div>
 </div>
 
 <!-- landing page end -->
@@ -41,15 +85,15 @@
 	<div class="bx-container">
 		<div class="box">
 			<div class="imgBx">
-				<img src={geda} alt="geda" />
+				<img src={geda} alt="geda" loading="lazy" />
 			</div>
 			<div class="content">
 				<div>
 					<a href="https://github.com/SMLLMYH"
 						><h2>Geda Store</h2>
 						<p>
-							Geda store is one of the biggest cloth shopping platform in ethiopia where you can buy
-							any clothes from casual to cultural clothes.
+							Geda store is one of the biggest clothes shopping platforms in Ethiopia, where you can
+							buy any clothes from casual to cultural clothes.
 						</p></a
 					>
 				</div>
@@ -57,15 +101,15 @@
 		</div>
 		<div class="box">
 			<div class="imgBx">
-				<img src={chewata} alt="chewata" />
+				<img src={chewata} alt="chewata" loading="lazy" />
 			</div>
 			<div class="content">
 				<div>
-					<a href="https://github.com/SMLLMYH"
+					<a href="https://github.com/SMLLMYH/Chewata"
 						><h2>Chewata</h2>
 						<p>
-							chewata is an online platform where you can find different type of games in play while
-							enjoying your time. let's go!
+							Chewata is an online platform where you can find and play different types of games
+							while enjoying your time. Let's go!
 						</p></a
 					>
 				</div>
@@ -73,7 +117,7 @@
 		</div>
 		<div class="box">
 			<div class="imgBx">
-				<img src={fact} alt="fact" />
+				<img src={fact} alt="fact" loading="lazy" />
 			</div>
 			<div class="content">
 				<div>
@@ -86,13 +130,13 @@
 		</div>
 		<div class="box">
 			<div class="imgBx">
-				<img src={vici} alt="vici" />
+				<img src={vici} alt="vici" loading="lazy" />
 			</div>
 			<div class="content">
 				<div>
 					<a href="https://github.com/SMLLMYH"
 						><h2>VICI Movies - <br class="on-prog" /> on progress</h2>
-						<p>Free online movie streaming website with vareity of movies and series</p></a
+						<p>Free online movie streaming website with a variety of movies and series</p></a
 					>
 				</div>
 			</div>
@@ -113,7 +157,7 @@
 					alt="svelte"
 				/>
 				<h2 class="sv-h2">Sveltekit</h2>
-				<a href="https://www.svelte.com" target="_blank">try me</a>
+				<a href="https://svelte.dev" target="_blank">try me</a>
 			</div>
 		</div>
 		<div class="html-circle-grad">
@@ -131,7 +175,7 @@
 					alt="js"
 				/>
 				<h2 class="sv-h2">JavaScript</h2>
-				<a href="https://www.js.com" target="_blank">try me</a>
+				<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">try me</a>
 			</div>
 		</div>
 	</div>
@@ -148,19 +192,17 @@
 			<h2 class="about-title"><span>Samuel A. HAILE</span></h2>
 			<p class="about-description">
 				<span
-					>My name is SAMUEL ALEMAYEHU HAILE. I live in Adama,Nazret and I'm 3rd year software
-					enginering studet at Adama Science and Technology University (ASTU). I've worked in so
-					many projects that I even lost the number to count so, If you need anything you can
-					contact me anytime. <br /> <br /> KALAS!
+					>My name is SAMUEL ALEMAYEHU HAILE. I live in Adama, Nazret and I'm a 3rd year software
+					engineering student at Adama Science and Technology University (ASTU). I've worked on so
+					many projects that I've lost count, so if you need anything you can contact me anytime. <br
+					/> <br /> KALAS!
 				</span>
 			</p>
-			<button class="contact-btn"
-				><a href="https://t.me/smllmyh" target="_blank">contact me</a></button
-			>
+			<a class="contact-btn" href="https://t.me/smllmy" target="_blank">contact me</a>
 		</article>
 
 		<figure class="about-image">
-			<img src={person} alt="" />
+			<img src={person} alt="Samuel A. Haile" />
 		</figure>
 	</div>
 </header>
@@ -201,7 +243,8 @@
 		background-size: 100%;
 		background-repeat: no-repeat;
 		background-position: 0;
-
+		border: 0;
+		cursor: pointer;
 		opacity: 0.9;
 		transition: all 1s 0.2s ease;
 		bottom: 0;
@@ -209,6 +252,7 @@
 	}
 	.floating .social {
 		opacity: 0;
+		visibility: hidden;
 		right: 0;
 		bottom: 0;
 	}
@@ -254,39 +298,40 @@
 	.floating .social.telegram .icon:hover {
 		background-color: #0051ff;
 	}
-	.floating:hover {
+	.floating.open {
 		width: 105px;
 		height: 105px;
 		transition: all 0.6s cubic-bezier(0.64, 0.01, 0.07, 1.65);
 	}
-	.floating:hover .logo {
+	.floating.open .logo {
 		opacity: 1;
 		transition: all 0.6s ease;
 	}
-	.floating:hover .social {
+	.floating.open .social {
 		opacity: 1;
+		visibility: visible;
 	}
-	.floating:hover .social .icon {
+	.floating.open .social .icon {
 		opacity: 0.9;
 	}
-	.floating:hover .social:hover {
+	.floating.open .social:hover {
 		background-size: 28px;
 	}
-	.floating:hover .social:hover .icon {
+	.floating.open .social:hover .icon {
 		background-size: 65%;
 		opacity: 1;
 	}
-	.floating:hover .social.github {
+	.floating.open .social.github {
 		right: 0;
 		bottom: calc(100% - 40px);
 		transition: all 0.3s 0s cubic-bezier(0.64, 0.01, 0.07, 1.65);
 	}
-	.floating:hover .social.instagram {
+	.floating.open .social.instagram {
 		bottom: 45%;
 		right: 45%;
 		transition: all 0.3s 0.15s cubic-bezier(0.64, 0.01, 0.07, 1.65);
 	}
-	.floating:hover .social.telegram {
+	.floating.open .social.telegram {
 		bottom: 0;
 		right: calc(100% - 40px);
 		transition: all 0.3s 0.25s cubic-bezier(0.64, 0.01, 0.07, 1.65);
@@ -371,23 +416,30 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin-top: -50px;
+		margin-top: -10rem;
 	}
 
 	.animation {
-		height: 50px;
+		--row: 3.5rem;
+		height: var(--row);
 		overflow: hidden;
 		margin-left: 1rem;
 	}
 
-	.animation > div > div {
-		padding: 0.25rem 0.75rem;
-		height: 2.81rem;
-		margin-bottom: 2.81rem;
-		display: inline-block;
+	.animation > div {
+		height: var(--row);
 	}
 
-	.animation div:first-child {
+	.animation > div > div {
+		display: inline-flex;
+		align-items: center;
+		height: 100%;
+		padding: 0 0.75rem;
+		box-sizing: border-box;
+		white-space: nowrap;
+	}
+
+	.animation .first {
 		animation: text-animation 8s infinite;
 	}
 
@@ -409,28 +461,48 @@
 			margin-top: 0;
 		}
 		20% {
-			margin-top: -5.92rem;
+			margin-top: calc(-1 * var(--row));
 		}
 		30% {
-			margin-top: -5.92rem;
+			margin-top: calc(-1 * var(--row));
 		}
 		40% {
-			margin-top: -11.64rem;
+			margin-top: calc(-2 * var(--row));
 		}
 		60% {
-			margin-top: -11.64rem;
+			margin-top: calc(-2 * var(--row));
 		}
 		70% {
-			margin-top: -5.62rem;
+			margin-top: calc(-1 * var(--row));
 		}
 		80% {
-			margin-top: -5.62rem;
+			margin-top: calc(-1 * var(--row));
 		}
 		90% {
 			margin-top: 0;
 		}
 		100% {
 			margin-top: 0;
+		}
+	}
+
+	@media screen and (max-width: 899px) {
+		.person {
+			flex-direction: column;
+			align-items: center;
+		}
+		.container {
+			flex-direction: column;
+			height: auto;
+			margin: 2.5rem 0 4rem;
+			font-size: clamp(1.4rem, 7vw, 2.26rem);
+		}
+		.container p {
+			margin: 0 0 0.75rem;
+		}
+		.animation {
+			margin-left: 0;
+			text-align: center;
 		}
 	}
 
@@ -459,6 +531,8 @@
 		transform-style: preserve-3d;
 		perspective: 500px;
 		margin: auto;
+		gap: 0 15px;
+		padding-bottom: 45px;
 	}
 	.bx-container .box {
 		position: relative;
@@ -468,7 +542,6 @@
 		transition: 0.5s;
 		transform-style: preserve-3d;
 		overflow: hidden;
-		margin-right: 15px;
 		margin-top: 45px;
 		border-radius: 5px;
 	}
@@ -549,6 +622,25 @@
 		transform: translateY(0px);
 	}
 
+	/* touch screens have no hover, so always show the project text */
+	@media (hover: none) {
+		.bx-container .box .imgBx:before {
+			opacity: 0.8;
+		}
+		.bx-container .box .content h2,
+		.bx-container .box .content p {
+			transform: none;
+		}
+	}
+	/* keyboard focus reveals the text too */
+	.bx-container .box:focus-within .imgBx:before {
+		opacity: 1;
+	}
+	.bx-container .box:focus-within .content h2,
+	.bx-container .box:focus-within .content p {
+		transform: none;
+	}
+
 	/* project css end */
 
 	/* language css */
@@ -574,7 +666,7 @@
 		justify-content: center;
 		align-items: center;
 		box-sizing: border-box;
-		gap: 50px;
+		gap: clamp(16px, 8vw, 50px);
 	}
 	.svelte-circle-grad {
 		position: relative;
@@ -660,7 +752,7 @@
 		color: #070a1c;
 		border-radius: 25px;
 		font-weight: 500;
-		font-size: 0.1em;
+		font-size: 0.55rem;
 		text-decoration: none;
 		transition: 0.5s;
 		text-transform: uppercase;
@@ -756,7 +848,7 @@
 		color: #070a1c;
 		border-radius: 25px;
 		font-weight: 500;
-		font-size: 0.1em;
+		font-size: 0.55rem;
 		text-decoration: none;
 		transition: 0.5s;
 		text-transform: uppercase;
@@ -852,7 +944,7 @@
 		color: #070a1c;
 		border-radius: 25px;
 		font-weight: 500;
-		font-size: 0.1em;
+		font-size: 0.55rem;
 		text-decoration: none;
 		transition: 0.5s;
 		text-transform: uppercase;
@@ -871,6 +963,7 @@
 
 		position: relative;
 		padding: 40px 40px;
+		box-sizing: border-box;
 	}
 	@media screen and (max-width: 799px) {
 		.about {
@@ -895,7 +988,7 @@
 	.about-text {
 		z-index: 1;
 		color: #637498;
-		background-color: rgba(0, 55, 128, 0.2);
+		background-color: rgba(226, 236, 250, 0.85);
 		padding: 40px;
 		max-width: 620px;
 		margin-top: 100px;
@@ -969,6 +1062,7 @@
 		max-width: 600px;
 		width: 100%;
 		height: 600px;
+		margin: 0;
 		transform: translatey(100px);
 		position: absolute;
 		overflow: hidden;
@@ -980,7 +1074,7 @@
 			height: 480px;
 			width: 70%;
 			transform: translatey(80px);
-			right: -9%;
+			right: 0;
 		}
 	}
 	@keyframes image {
@@ -1018,13 +1112,15 @@
 	.about-image img {
 		width: 100%;
 		height: 100%;
+		object-fit: cover;
 	}
 	.contact-btn {
+		display: inline-block;
 		padding: 16px 32px;
 		color: #637498;
 		background-color: transparent;
 		border: 1px solid rgba(99, 116, 152, 0.4);
-		font-family: 'Raleway', sans-serif;
+		font-family: 'Poppins', sans-serif;
 		text-transform: uppercase;
 		letter-spacing: 2px;
 		font-weight: 600;
@@ -1043,10 +1139,6 @@
 			margin-top: 16px;
 		}
 	}
-	.contact-btn a {
-		color: #637498;
-	}
-
 	/* about css end */
 
 	/* scroll reveal css*/
