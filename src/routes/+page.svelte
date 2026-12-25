@@ -341,10 +341,16 @@
 
 	/* landing page css */
 	.person {
+		--photo: clamp(280px, 18vw, 420px);
 		position: relative;
-		justify-content: space-around;
 		display: flex;
-		margin-top: 4rem;
+		justify-content: center;
+		align-items: center;
+		gap: clamp(2rem, 5vw, 6rem);
+		/* fill the first screen, but don't leave a huge gap on tall monitors */
+		min-height: min(calc(100vh - 6rem), 900px);
+		padding-top: 6rem;
+		box-sizing: border-box;
 	}
 
 	.gradient-border img {
@@ -352,8 +358,8 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		width: 280px;
-		height: 280px;
+		width: 100%;
+		height: 100%;
 		font-family: 'Poppins', sans-serif;
 		font-size: 2.5rem;
 		text-transform: uppercase;
@@ -364,18 +370,17 @@
 	.gradient-border {
 		--border-width: 3px;
 		--radius: 50%;
-		float: left;
 		position: relative;
 		display: flex;
+		flex-shrink: 0;
 		justify-content: center;
 		align-items: center;
-		width: 280px;
-		height: 280px;
+		width: var(--photo);
+		height: var(--photo);
 
 		color: white;
 		background: transparent;
 		border-radius: 50%;
-		margin-top: 5rem;
 	}
 	.gradient-border::after {
 		position: absolute;
@@ -410,17 +415,16 @@
 	.container {
 		font-family: 'Poppins', sans-serif;
 		color: #000000;
-		font-size: 2.26rem;
+		font-size: clamp(2.26rem, 2.4vw, 3.2rem);
 		text-transform: uppercase;
-		height: 100vh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		margin-top: -10rem;
+		white-space: nowrap;
 	}
 
 	.animation {
-		--row: 3.5rem;
+		--row: 1.55em;
 		height: var(--row);
 		overflow: hidden;
 		margin-left: 1rem;
@@ -489,12 +493,12 @@
 	@media screen and (max-width: 899px) {
 		.person {
 			flex-direction: column;
-			align-items: center;
+			min-height: 0;
+			padding: 9rem 0 4rem;
+			gap: 2.5rem;
 		}
 		.container {
 			flex-direction: column;
-			height: auto;
-			margin: 2.5rem 0 4rem;
 			font-size: clamp(1.4rem, 7vw, 2.26rem);
 		}
 		.container p {
@@ -536,8 +540,8 @@
 	}
 	.bx-container .box {
 		position: relative;
-		width: 220px;
-		height: 220px;
+		width: clamp(220px, 12vw, 270px);
+		height: clamp(220px, 12vw, 270px);
 		background: #000;
 		transition: 0.5s;
 		transform-style: preserve-3d;
