@@ -5,14 +5,79 @@
 	import fact from '$lib/fact.jpg';
 	import vici from '$lib/vici.jpg';
 
-	let socialOpen = false;
-	// Mouse opens on hover; touch and keyboard use the button.
-	const hover = (e: PointerEvent, open: boolean) => {
-		if (e.pointerType === 'mouse') socialOpen = open;
-	};
-	const toggleSocial = (e: MouseEvent) => {
-		socialOpen = (e as PointerEvent).pointerType === 'mouse' || !socialOpen;
-	};
+	import svelteIcon from '$lib/svelte.svg?raw';
+	import javascriptIcon from 'boxicons/svg/logos/bxl-javascript.svg?raw';
+	import typescriptIcon from 'boxicons/svg/logos/bxl-typescript.svg?raw';
+	import pythonIcon from 'boxicons/svg/logos/bxl-python.svg?raw';
+	import javaIcon from 'boxicons/svg/logos/bxl-java.svg?raw';
+	import htmlIcon from 'boxicons/svg/logos/bxl-html5.svg?raw';
+	import githubIcon from 'boxicons/svg/logos/bxl-github.svg?raw';
+	import instagramIcon from 'boxicons/svg/logos/bxl-instagram.svg?raw';
+	import telegramIcon from 'boxicons/svg/logos/bxl-telegram.svg?raw';
+
+	const telegram = 'https://t.me/smllmy';
+	const github = 'https://github.com/SMLLMYH';
+
+	const projects = [
+		{
+			name: 'Geda Store',
+			image: geda,
+			text: 'One of the biggest clothes shopping platforms in Ethiopia, where you can buy any clothes from casual to cultural.',
+			link: github
+		},
+		{
+			name: 'Chewata',
+			image: chewata,
+			text: 'An online platform where you can find and play different types of games while enjoying your time.',
+			link: `${github}/Chewata`
+		},
+		{
+			name: 'Fun Facts',
+			image: fact,
+			text: 'The place where you find unlimited random facts from all over the world.',
+			link: github
+		},
+		{
+			name: 'VICI Movies',
+			image: vici,
+			text: 'A free online movie streaming website with a variety of movies and series.',
+			link: github,
+			status: 'In progress'
+		}
+	];
+
+	const languages = [
+		{
+			name: 'JavaScript',
+			icon: javascriptIcon,
+			color: '#f7df1e',
+			dark: true,
+			link: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'
+		},
+		{
+			name: 'TypeScript',
+			icon: typescriptIcon,
+			color: '#3178c6',
+			link: 'https://www.typescriptlang.org'
+		},
+		{ name: 'Python', icon: pythonIcon, color: '#306998', link: 'https://www.python.org' },
+		{ name: 'Java', icon: javaIcon, color: '#b8451f', link: 'https://dev.java' },
+		{ name: 'SvelteKit', icon: svelteIcon, color: '#d83400', link: 'https://svelte.dev' },
+		{
+			name: 'HTML',
+			icon: htmlIcon,
+			color: '#c93f18',
+			link: 'https://developer.mozilla.org/en-US/docs/Web/HTML'
+		}
+	];
+
+	const socials = [
+		{ name: 'Telegram', icon: telegramIcon, link: telegram },
+		{ name: 'GitHub', icon: githubIcon, link: github },
+		{ name: 'Instagram', icon: instagramIcon, link: 'https://www.instagram.com' }
+	];
+
+	const year = new Date().getFullYear();
 </script>
 
 <svelte:head>
@@ -23,1154 +88,452 @@
 	/>
 </svelte:head>
 
-<!-- floating button -->
-<!-- svelte-ignore a11y-no-static-element-interactions -->
-<div
-	class="floating"
-	class:open={socialOpen}
-	on:pointerenter={(e) => hover(e, true)}
-	on:pointerleave={(e) => hover(e, false)}
->
-	<a
-		class="bg_links social github"
-		href="https://github.com/SMLLMYH"
-		target="_blank"
-		aria-label="GitHub"
-	>
-		<span class="icon"></span>
-	</a>
-	<a
-		class="bg_links social instagram"
-		href="https://www.instagram.com"
-		target="_blank"
-		aria-label="Instagram"
-	>
-		<span class="icon"></span>
-	</a>
-	<a
-		class="bg_links social telegram"
-		href="https://t.me/smllmy"
-		target="_blank"
-		aria-label="Telegram"
-	>
-		<span class="icon"></span>
-	</a>
-	<button
-		class="bg_links logo"
-		type="button"
-		aria-label="Social links"
-		aria-expanded={socialOpen}
-		on:click={toggleSocial}
-	></button>
-</div>
-<!-- floating button end -->
-
-<!-- landing page -->
-<div class="person">
-	<div class="gradient-border"><img src={person} alt="sammy" /></div>
-	<div class="container">
-		<p>Hello 👋 I'm</p>
-		<section class="animation">
-			<div class="first"><div>SAMUEL A. HAILE</div></div>
-			<div class="second"><div>Web Developer</div></div>
-			<div class="third"><div>Frontender</div></div>
-		</section>
-	</div>
-</div>
-
-<!-- landing page end -->
-
-<!-- project -->
-<div id="projects" class="projects">
-	<div class="bx-container">
-		<div class="box">
-			<div class="imgBx">
-				<img src={geda} alt="geda" loading="lazy" />
-			</div>
-			<div class="content">
+<section class="hero">
+	<div class="hero-inner">
+		<div class="intro">
+			<p class="hello">Hello 👋 I'm</p>
+			<h1>Samuel A. Haile</h1>
+			<div class="roles">
 				<div>
-					<a href="https://github.com/SMLLMYH"
-						><h2>Geda Store</h2>
-						<p>
-							Geda store is one of the biggest clothes shopping platforms in Ethiopia, where you can
-							buy any clothes from casual to cultural clothes.
-						</p></a
-					>
+					<p>Web developer</p>
+					<p>Frontend developer</p>
 				</div>
 			</div>
-		</div>
-		<div class="box">
-			<div class="imgBx">
-				<img src={chewata} alt="chewata" loading="lazy" />
-			</div>
-			<div class="content">
-				<div>
-					<a href="https://github.com/SMLLMYH/Chewata"
-						><h2>Chewata</h2>
-						<p>
-							Chewata is an online platform where you can find and play different types of games
-							while enjoying your time. Let's go!
-						</p></a
-					>
-				</div>
+			<div class="actions">
+				<a class="button" href="#projects">See my projects</a>
+				<a class="button quiet" href={telegram} target="_blank">Message me</a>
 			</div>
 		</div>
-		<div class="box">
-			<div class="imgBx">
-				<img src={fact} alt="fact" loading="lazy" />
-			</div>
-			<div class="content">
-				<div>
-					<a href="https://github.com/SMLLMYH"
-						><h2>Fun facts</h2>
-						<p>The place where you find unlimited random facts from all over the world</p></a
-					>
-				</div>
-			</div>
-		</div>
-		<div class="box">
-			<div class="imgBx">
-				<img src={vici} alt="vici" loading="lazy" />
-			</div>
-			<div class="content">
-				<div>
-					<a href="https://github.com/SMLLMYH"
-						><h2>VICI Movies - <br class="on-prog" /> on progress</h2>
-						<p>Free online movie streaming website with a variety of movies and series</p></a
-					>
-				</div>
-			</div>
+		<div class="portrait">
+			<img src={person} alt="Samuel A. Haile" width="392" height="392" />
 		</div>
 	</div>
-</div>
+	<div class="weave"></div>
+</section>
 
-<!-- project end -->
+<section class="block" id="projects">
+	<h2>Projects</h2>
+	<ul class="projects">
+		{#each projects as project}
+			<li>
+				<a href={project.link} target="_blank">
+					<div class="shot"><img src={project.image} alt="" loading="lazy" /></div>
+					<div class="title">
+						<h3>{project.name}</h3>
+						{#if project.status}<span>{project.status}</span>{/if}
+					</div>
+					<p>{project.text}</p>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
 
-<!-- language -->
-<div class="language" id="language">
-	<h2>Language</h2>
-	<div class="lang-coll">
-		<div class="svelte-circle-grad">
-			<div class="svelte">
-				<img
-					src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Svelte_Logo.svg"
-					alt="svelte"
-				/>
-				<h2 class="sv-h2">Sveltekit</h2>
-				<a href="https://svelte.dev" target="_blank">try me</a>
-			</div>
-		</div>
-		<div class="html-circle-grad">
-			<div class="html">
-				<img src="https://upload.wikimedia.org/wikipedia/commons/3/38/HTML5_Badge.svg" alt="html" />
-				<h2 class="sv-h2">HTML</h2>
-				<a href="https://www.html.com" target="_blank">try me</a>
-			</div>
-		</div>
+<section class="languages-wrap" id="languages">
+	<div class="block">
+		<h2>Languages</h2>
+		<ul class="languages">
+			{#each languages as language}
+				<li>
+					<a
+						href={language.link}
+						target="_blank"
+						style:--brand={language.color}
+						style:--on-brand={language.dark ? 'var(--ink)' : '#fff'}
+					>
+						{@html language.icon}
+						{language.name}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
 
-		<div class="js-circle-grad">
-			<div class="js">
-				<img
-					src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg"
-					alt="js"
-				/>
-				<h2 class="sv-h2">JavaScript</h2>
-				<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">try me</a>
+<section class="block about" id="about">
+	<h2>About</h2>
+	<div>
+		<p class="lead">
+			My name is Samuel Alemayehu Haile and I live in Adama, Nazret. I've worked on so many projects
+			that I've lost count, so if you need anything you can contact me anytime. Kalas!
+		</p>
+		<dl>
+			<div>
+				<dt>Based in</dt>
+				<dd>Adama, Ethiopia</dd>
 			</div>
+			<div>
+				<dt>Field</dt>
+				<dd>Software engineering, Adama Science and Technology University (ASTU)</dd>
+			</div>
+		</dl>
+	</div>
+</section>
+
+<footer id="contact">
+	<div class="weave"></div>
+	<div class="footer-inner">
+		<h2>Need something built?</h2>
+		<a class="button" href={telegram} target="_blank">Message me on Telegram</a>
+		<div class="base">
+			<p>&copy; {year} Samuel A. Haile. All rights reserved. Design by X</p>
+			<ul>
+				{#each socials as social}
+					<li>
+						<a href={social.link} target="_blank" aria-label={social.name}>{@html social.icon}</a>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</div>
-</div>
-
-<!-- language end -->
-
-<!-- about -->
-
-<header class="about" id="about">
-	<div class="about-content">
-		<article class="about-text">
-			<p class="about-preTitle">About</p>
-			<h2 class="about-title"><span>Samuel A. HAILE</span></h2>
-			<p class="about-description">
-				<span
-					>My name is SAMUEL ALEMAYEHU HAILE. I live in Adama, Nazret and I'm a 3rd year software
-					engineering student at Adama Science and Technology University (ASTU). I've worked on so
-					many projects that I've lost count, so if you need anything you can contact me anytime. <br
-					/> <br /> KALAS!
-				</span>
-			</p>
-			<a class="contact-btn" href="https://t.me/smllmy" target="_blank">contact me</a>
-		</article>
-
-		<figure class="about-image">
-			<img src={person} alt="Samuel A. Haile" />
-		</figure>
-	</div>
-</header>
-
-<!-- about end -->
+</footer>
 
 <style>
-	/* floating button css */
-	.floating {
-		position: fixed;
-		z-index: 10;
-		bottom: 35px;
-		right: 40px;
-		width: 40px;
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	h2 {
+		font-size: clamp(2.5rem, 5vw, 4.5rem);
+		font-weight: 700;
+	}
+
+	.weave {
 		height: 40px;
-		display: flex;
-		justify-content: flex-end;
-		align-items: flex-end;
-		transition: all 0.2s ease;
-	}
-	.floating .bg_links {
-		width: 45px;
-		height: 45px;
-		border-radius: 100%;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background-color: rgba(0, 0, 0, 0.2);
-		border-radius: 100%;
-		backdrop-filter: blur(5px);
-		position: absolute;
-	}
-	.floating .logo {
-		width: 50px;
-		height: 50px;
-		z-index: 9;
-		background-image: url($lib/sammy.svg);
-		background-size: 100%;
-		background-repeat: no-repeat;
-		background-position: 0;
-		border: 0;
-		cursor: pointer;
-		opacity: 0.9;
-		transition: all 1s 0.2s ease;
-		bottom: 0;
-		right: 0;
-	}
-	.floating .social {
-		opacity: 0;
-		visibility: hidden;
-		right: 0;
-		bottom: 0;
+		background: var(--weave) center / 64px 40px repeat-x;
 	}
 
-	.floating .social .icon {
-		width: 100%;
-		height: 100%;
-		background-size: 20px;
-		background-repeat: no-repeat;
-		background-position: center;
-		background-color: transparent;
-		display: flex;
-		transition:
-			all 0.2s ease,
-			background-color 0.4s ease;
-		opacity: 0;
-		border-radius: 100%;
-	}
-	.floating .social.github {
-		transition: all 0.8s ease;
-	}
-	.floating .social.github .icon {
-		background-image: url($lib/social/github.svg);
-	}
-	.floating .social.github .icon:hover {
-		background-color: #6d6d6d;
-	}
-	.floating .social.instagram {
-		transition: all 0.3s ease;
-	}
-	.floating .social.instagram .icon {
-		background-image: url($lib/social/instagram.svg);
-	}
-	.floating .social.instagram .icon:hover {
-		background-color: #ff6464;
-	}
-	.floating .social.telegram {
-		transition: all 0.8s ease;
-	}
-	.floating .social.telegram .icon {
-		background-image: url($lib/social/telegram.svg);
-	}
-	.floating .social.telegram .icon:hover {
-		background-color: #0051ff;
-	}
-	.floating.open {
-		width: 105px;
-		height: 105px;
-		transition: all 0.6s cubic-bezier(0.64, 0.01, 0.07, 1.65);
-	}
-	.floating.open .logo {
-		opacity: 1;
-		transition: all 0.6s ease;
-	}
-	.floating.open .social {
-		opacity: 1;
-		visibility: visible;
-	}
-	.floating.open .social .icon {
-		opacity: 0.9;
-	}
-	.floating.open .social:hover {
-		background-size: 28px;
-	}
-	.floating.open .social:hover .icon {
-		background-size: 65%;
-		opacity: 1;
-	}
-	.floating.open .social.github {
-		right: 0;
-		bottom: calc(100% - 40px);
-		transition: all 0.3s 0s cubic-bezier(0.64, 0.01, 0.07, 1.65);
-	}
-	.floating.open .social.instagram {
-		bottom: 45%;
-		right: 45%;
-		transition: all 0.3s 0.15s cubic-bezier(0.64, 0.01, 0.07, 1.65);
-	}
-	.floating.open .social.telegram {
-		bottom: 0;
-		right: calc(100% - 40px);
-		transition: all 0.3s 0.25s cubic-bezier(0.64, 0.01, 0.07, 1.65);
+	.block {
+		width: var(--page);
+		margin: 0 auto;
+		padding: clamp(4.5rem, 9vw, 8.5rem) 0;
 	}
 
-	/* floating button css end */
+	/* hero */
+	.hero {
+		background: var(--main);
+		color: var(--paper);
+	}
 
-	/* landing page css */
-	.person {
-		--photo: clamp(280px, 18vw, 420px);
-		position: relative;
-		display: flex;
-		justify-content: center;
+	.hero-inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
 		gap: clamp(2rem, 5vw, 6rem);
-		/* fill the first screen, but don't leave a huge gap on tall monitors */
-		min-height: min(calc(100vh - 6rem), 900px);
-		padding-top: 6rem;
-		box-sizing: border-box;
+		width: var(--page);
+		min-height: min(100vh - 4.75rem - 40px, 54rem);
+		margin: 0 auto;
+		padding: 2.5rem 0 4rem;
 	}
 
-	.gradient-border img {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		width: 100%;
-		height: 100%;
-		font-family: 'Poppins', sans-serif;
-		font-size: 2.5rem;
-		text-transform: uppercase;
-		color: white;
-		background: var(--gradient-02);
-		border-radius: 50%;
-	}
-	.gradient-border {
-		--border-width: 3px;
-		--radius: 50%;
-		position: relative;
-		display: flex;
-		flex-shrink: 0;
-		justify-content: center;
-		align-items: center;
-		width: var(--photo);
-		height: var(--photo);
-
-		color: white;
-		background: transparent;
-		border-radius: 50%;
-	}
-	.gradient-border::after {
-		position: absolute;
-		content: '';
-		top: calc(-1 * var(--border-width));
-		left: calc(-1 * var(--border-width));
-		z-index: -1;
-		width: calc(100% + var(--border-width) * 2);
-		height: calc(100% + var(--border-width) * 2);
-		background: linear-gradient(
-			60deg,
-			#5f86f2,
-			#a65ff2,
-			#f25fd0,
-			#f25f61,
-			#f2cb5f,
-			#abf25f,
-			#5ff281,
-			#5ff2f0
-		);
-		background-size: 300% 300%;
-		background-position: 0 50%;
-		border-radius: calc(2 * var(--radius));
-		animation: moveGradient 4s alternate infinite;
-	}
-	@keyframes moveGradient {
-		50% {
-			background-position: 100% 50%;
-		}
+	.hello {
+		font-size: clamp(1.15rem, 1.8vw, 1.6rem);
 	}
 
-	.container {
-		font-family: 'Poppins', sans-serif;
-		color: #000000;
-		font-size: clamp(2.26rem, 2.4vw, 3.2rem);
-		text-transform: uppercase;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		white-space: nowrap;
+	h1 {
+		margin: 0.6rem 0 1.4rem;
+		font-size: clamp(3.4rem, 11vw, 11.5rem);
+		font-weight: 800;
+		line-height: 0.9;
+		letter-spacing: -0.035em;
 	}
 
-	.animation {
-		--row: 1.55em;
-		height: var(--row);
+	.roles {
+		height: 1.3em;
 		overflow: hidden;
-		margin-left: 1rem;
+		color: var(--accent);
+		font-family: var(--display);
+		font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.3;
 	}
 
-	.animation > div {
-		height: var(--row);
+	.roles > div {
+		animation: roles 7s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 	}
 
-	.animation > div > div {
-		display: inline-flex;
-		align-items: center;
-		height: 100%;
-		padding: 0 0.75rem;
-		box-sizing: border-box;
-		white-space: nowrap;
-	}
-
-	.animation .first {
-		animation: text-animation 8s infinite;
-	}
-
-	.first div {
-		background-color: #20a7d8;
-	}
-	.second div {
-		background-color: #cd921e;
-	}
-	.third div {
-		background-color: #c10528;
-	}
-
-	@keyframes text-animation {
-		0% {
-			margin-top: 0;
+	@keyframes roles {
+		0%,
+		42% {
+			transform: translateY(0);
 		}
-		10% {
-			margin-top: 0;
-		}
-		20% {
-			margin-top: calc(-1 * var(--row));
-		}
-		30% {
-			margin-top: calc(-1 * var(--row));
-		}
-		40% {
-			margin-top: calc(-2 * var(--row));
-		}
-		60% {
-			margin-top: calc(-2 * var(--row));
-		}
-		70% {
-			margin-top: calc(-1 * var(--row));
-		}
-		80% {
-			margin-top: calc(-1 * var(--row));
-		}
-		90% {
-			margin-top: 0;
-		}
-		100% {
-			margin-top: 0;
+		50%,
+		92% {
+			transform: translateY(-50%);
 		}
 	}
 
-	@media screen and (max-width: 899px) {
-		.person {
-			flex-direction: column;
-			min-height: 0;
-			padding: 9rem 0 4rem;
-			gap: 2.5rem;
-		}
-		.container {
-			flex-direction: column;
-			font-size: clamp(1.4rem, 7vw, 2.26rem);
-		}
-		.container p {
-			margin: 0 0 0.75rem;
-		}
-		.animation {
-			margin-left: 0;
-			text-align: center;
-		}
-	}
-
-	/* landing page css end */
-
-	/* project css*/
-
-	.on-prog {
-		font-size: 10px;
-		color: red;
-	}
-	.projects {
-		justify-content: center;
-		align-items: center;
+	.actions {
 		display: flex;
-		position: relative;
-		overflow: hidden;
-		margin-top: 1rem;
-	}
-	.bx-container {
-		position: relative;
-		width: 1160px;
-		display: flex;
-		justify-content: center;
 		flex-wrap: wrap;
-		transform-style: preserve-3d;
-		perspective: 500px;
-		margin: auto;
-		gap: 0 15px;
-		padding-bottom: 45px;
+		gap: 0.9rem;
+		margin-top: 2.4rem;
 	}
-	.bx-container .box {
+
+	.portrait {
 		position: relative;
-		width: clamp(220px, 12vw, 270px);
-		height: clamp(220px, 12vw, 270px);
-		background: #000;
-		transition: 0.5s;
-		transform-style: preserve-3d;
-		overflow: hidden;
-		margin-top: 45px;
-		border-radius: 5px;
-	}
-	.bx-container:hover .box {
-		transform: rotateY(25deg);
-	}
-	.bx-container .box:hover ~ .box {
-		transform: rotateY(-25deg);
-	}
-	.bx-container .box:hover {
-		transform: rotateY(0deg) scale(1.25);
-		z-index: 1;
-		box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5);
-	}
-	.bx-container .box .imgBx {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-	}
-	.bx-container .box .imgBx:before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: linear-gradient(180deg, rgb(0, 195, 255), #000);
-		z-index: 1;
-		opacity: 0;
-		transition: 1.5s;
-		mix-blend-mode: multiply;
-	}
-	.bx-container .box:hover .imgBx:before {
-		opacity: 1;
-	}
-	.bx-container .box .imgBx img {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.bx-container .box .content {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: 1;
 		display: flex;
-		padding: 20px;
 		align-items: flex-end;
-		box-sizing: border-box;
-	}
-	.bx-container .box .content h2 {
-		color: #fff;
-		transition: 0.5s;
-		text-transform: uppercase;
-		margin-bottom: 5px;
-		font-size: 20px;
-		transform: translateY(200px);
-		transition-delay: 0.1s;
-	}
-	.bx-container .box:hover .content h2 {
-		transform: translateY(0px);
-	}
-	.bx-container .box .content p {
-		color: #fff;
-		transition: 0.5s;
-		font-size: 14px;
-		transform: translateY(200px);
-		transition-delay: 0.2s;
-	}
-	.bx-container .box:hover .content p {
-		transform: translateY(0px);
-	}
-
-	/* touch screens have no hover, so always show the project text */
-	@media (hover: none) {
-		.bx-container .box .imgBx:before {
-			opacity: 0.8;
-		}
-		.bx-container .box .content h2,
-		.bx-container .box .content p {
-			transform: none;
-		}
-	}
-	/* keyboard focus reveals the text too */
-	.bx-container .box:focus-within .imgBx:before {
-		opacity: 1;
-	}
-	.bx-container .box:focus-within .content h2,
-	.bx-container .box:focus-within .content p {
-		transform: none;
-	}
-
-	/* project css end */
-
-	/* language css */
-	.language {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		box-sizing: border-box;
-		gap: 5px;
-
-		flex-direction: column;
-		padding: 0;
-		margin-top: 150px;
-	}
-
-	.language h2 {
-		color: #000000;
-		text-transform: uppercase;
-	}
-
-	.lang-coll {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		box-sizing: border-box;
-		gap: clamp(16px, 8vw, 50px);
-	}
-	.svelte-circle-grad {
-		position: relative;
-		width: 80px;
-		height: 80px;
-		background: transparent;
-		border-radius: 50%;
+		/* never taller than the first screen */
+		width: clamp(17rem, min(34vw, (100vh - 14rem) * 0.875), 33rem);
+		aspect-ratio: 7 / 8;
+		padding-left: 40px;
+		border-radius: 1rem;
+		background:
+			var(--weave-y) left top / 40px 64px repeat-y,
+			var(--accent);
 		overflow: hidden;
 	}
-	.svelte-circle-grad::before {
-		content: '';
-		position: absolute;
-		inset: -1px 35px;
-		background: linear-gradient(to top, #ffffff 0%, #ff4800 150%);
-		transition: 0.5s;
-		animation: animate 4s linear infinite;
-	}
 
-	.svelte-circle-grad:hover::before {
-		inset: -20px 0px;
-	}
-
-	@keyframes animate {
-		0% {
-			transform: rotate(0deg);
-		}
-		100% {
-			transform: rotate(360deg);
-		}
-	}
-
-	.svelte-circle-grad::after {
-		content: '';
-		position: absolute;
-		inset: 3px;
-		background: #ff4800;
-		border-radius: 50%;
-		z-index: 1;
-	}
-
-	.svelte {
-		position: absolute;
-		inset: 3px;
-		border: 1px solid rgba(0, 0, 0, 0.301);
-		z-index: 3;
-		border-radius: 50%;
-		overflow: hidden;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-	}
-
-	.svelte img {
-		position: absolute;
-		top: 0;
-		left: 0;
+	.portrait img {
 		width: 100%;
-		height: 100%;
-		transition: 0.5s;
-		pointer-events: none;
-		z-index: 3;
+		height: auto;
 	}
 
-	.svelte-circle-grad:hover .svelte img {
-		opacity: 0;
+	/* projects */
+	.projects {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
+		margin-top: clamp(2rem, 4vw, 3.5rem);
 	}
 
-	.svelte h2 {
-		position: relative;
-		font-size: 0.6rem;
-		color: #fff;
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-	}
-
-	.svelte a {
-		position: relative;
-		margin-top: 0.5px;
-		padding: 2.5px 5px;
-		background: #fff;
-		color: #070a1c;
-		border-radius: 25px;
-		font-weight: 500;
-		font-size: 0.55rem;
+	.projects a {
+		display: block;
 		text-decoration: none;
-		transition: 0.5s;
-		text-transform: uppercase;
 	}
 
-	.svelte a:hover {
-		letter-spacing: 0.2em;
-	}
-
-	.html-circle-grad {
-		position: relative;
-		width: 80px;
-		height: 80px;
-		display: flex;
-		margin-left: 1px;
-		background: transparent;
-		border-radius: 50%;
+	.shot {
 		overflow: hidden;
-	}
-	.html-circle-grad::before {
-		content: '';
-		position: absolute;
-		inset: -1px 35px;
-		background: linear-gradient(to top, #ffffff 0%, #ff1e00 150%);
-		transition: 0.5s;
-		animation: animate 4s linear infinite;
+		aspect-ratio: 16 / 10;
+		border-radius: 1rem;
+		background: var(--line);
 	}
 
-	.html-circle-grad:hover::before {
-		inset: -20px 0px;
-	}
-
-	@keyframes animate {
-		0% {
-			transform: rotate(0deg);
-		}
-		100% {
-			transform: rotate(360deg);
-		}
-	}
-
-	.html-circle-grad::after {
-		content: '';
-		position: absolute;
-		inset: 3px;
-		background: #e34f26;
-		border-radius: 50%;
-		z-index: 1;
-	}
-
-	.html {
-		position: absolute;
-		inset: 3px;
-		border: 1px solid rgba(0, 0, 0, 0.201);
-		z-index: 3;
-		border-radius: 50%;
-		overflow: hidden;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-	}
-
-	.html img {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		transition: 0.5s;
-		pointer-events: none;
-		z-index: 3;
-	}
-
-	.html-circle-grad:hover .html img {
-		opacity: 0;
-	}
-
-	.html h2 {
-		position: relative;
-		font-size: 0.6rem;
-		color: #fff;
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-	}
-
-	.html a {
-		position: relative;
-		margin-top: 0.5px;
-		padding: 2.5px 5px;
-		background: #fff;
-		color: #070a1c;
-		border-radius: 25px;
-		font-weight: 500;
-		font-size: 0.55rem;
-		text-decoration: none;
-		transition: 0.5s;
-		text-transform: uppercase;
-	}
-
-	.html a:hover {
-		letter-spacing: 0.2em;
-	}
-
-	.js-circle-grad {
-		position: relative;
-		width: 80px;
-		height: 80px;
-		display: flex;
-		margin-left: 1px;
-		background: transparent;
-		border-radius: 50%;
-		overflow: hidden;
-	}
-	.js-circle-grad::before {
-		content: '';
-		position: absolute;
-		inset: -1px 35px;
-		background: linear-gradient(to top, #000000 0%, #f7e018 100%);
-		transition: 0.5s;
-		animation: animate 4s linear infinite;
-	}
-
-	.js-circle-grad:hover::before {
-		inset: -20px 0px;
-	}
-
-	@keyframes animate {
-		0% {
-			transform: rotate(0deg);
-		}
-		100% {
-			transform: rotate(360deg);
-		}
-	}
-
-	.js-circle-grad::after {
-		content: '';
-		position: absolute;
-		inset: 3px;
-		background: #f7e018;
-		border-radius: 50%;
-		z-index: 1;
-	}
-
-	.js {
-		position: absolute;
-		inset: 3px;
-		border: 1px solid #bdaa00;
-		z-index: 3;
-		border-radius: 50%;
-		overflow: hidden;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-	}
-
-	.js img {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		transition: 0.5s;
-		pointer-events: none;
-		z-index: 3;
-	}
-
-	.js-circle-grad:hover .js img {
-		opacity: 0;
-	}
-
-	.js h2 {
-		position: relative;
-		font-size: 0.6rem;
-		color: #000000;
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-	}
-
-	.js a {
-		position: relative;
-		margin-top: 0.5px;
-		padding: 2.5px 5px;
-		background: #fff;
-		color: #070a1c;
-		border-radius: 25px;
-		font-weight: 500;
-		font-size: 0.55rem;
-		text-decoration: none;
-		transition: 0.5s;
-		text-transform: uppercase;
-	}
-
-	.js a:hover {
-		letter-spacing: 0.2em;
-	}
-
-	/* language css end*/
-
-	/* about css */
-	.about {
-		width: 100%;
-		height: 100%;
-
-		position: relative;
-		padding: 40px 40px;
-		box-sizing: border-box;
-	}
-	@media screen and (max-width: 799px) {
-		.about {
-			padding: 0 20px;
-		}
-	}
-	.about-content {
-		max-width: 1110px;
-		min-height: 800px;
-		left: 50%;
-		transform: translateX(-50%);
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		position: relative;
-	}
-	@media screen and (max-width: 799px) {
-		.about-content {
-			min-height: 500px;
-		}
-	}
-	.about-text {
-		z-index: 1;
-		color: #637498;
-		background-color: rgba(226, 236, 250, 0.85);
-		padding: 40px;
-		max-width: 620px;
-		margin-top: 100px;
-		width: 70%;
-		backdrop-filter: blur(8px);
-		animation: text 0.8s 0.6s ease backwards;
-		position: relative;
-	}
-	.about-text:before {
-		content: '';
-		position: absolute;
-		width: 5px;
-		height: 100%;
-		background-color: rgba(96, 170, 255, 0.5);
-		top: 0;
-		left: 0;
-		animation: line 0.8s 0.6s ease backwards;
-	}
-	@keyframes line {
-		0% {
-			right: 0;
-			width: 100%;
-			opacity: 0;
-		}
-	}
-	@media screen and (max-width: 799px) {
-		.about-text {
-			padding: 20px;
-			margin: 90px 0 40px 0;
-		}
-	}
-	@keyframes text {
-		0% {
-			opacity: 0;
-			transform: translateX(200px);
-		}
-	}
-	.about-preTitle {
-		text-transform: uppercase;
-		font-weight: 600;
-		letter-spacing: 2px;
-		margin-bottom: 16px;
-		color: #637498;
-	}
-	.about-title {
-		text-transform: uppercase;
-		font-weight: 200;
-		letter-spacing: 2px;
-		margin-bottom: 24px;
-		font-size: 40px;
-		color: #637498;
-	}
-	@media screen and (max-width: 799px) {
-		.about-title {
-			margin-bottom: 16px;
-			font-size: 28px;
-		}
-	}
-	.about-description {
-		letter-spacing: 0.5px;
-		font-size: 16px;
-		line-height: 26px;
-	}
-	@media screen and (max-width: 799px) {
-		.about-description {
-			font-size: 14px;
-		}
-	}
-	.about-image {
-		right: 0;
-		max-width: 600px;
-		width: 100%;
-		height: 600px;
-		margin: 0;
-		transform: translatey(100px);
-		position: absolute;
-		overflow: hidden;
-
-		animation: image 0.6s 0.2s ease backwards;
-	}
-	@media screen and (max-width: 799px) {
-		.about-image {
-			height: 480px;
-			width: 70%;
-			transform: translatey(80px);
-			right: 0;
-		}
-	}
-	@keyframes image {
-		0% {
-			opacity: 0;
-			transform: translatey(200px);
-		}
-	}
-	.about-image:before,
-	.about-image:after {
-		content: '';
-		position: absolute;
-		width: 100%;
-		height: 0%;
-		top: 100%;
-		background-image: linear-gradient(to top, #accbee 0%, #e7f0fd 100%);
-		opacity: 1;
-		left: 0;
-	}
-	.about-image:before {
-		animation: imageBefore 1s 0.2s ease backwards;
-	}
-	@keyframes imageBefore {
-		0% {
-			height: 100%;
-			top: 0;
-		}
-	}
-	.about-image:after {
-		background-image: linear-gradient(to top, #accbee 0%, #e7f0fd 100%);
-		height: 100%;
-		top: 0;
-		opacity: 0.2;
-	}
-	.about-image img {
+	.shot img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
-	.contact-btn {
-		display: inline-block;
-		padding: 16px 32px;
-		color: #637498;
-		background-color: transparent;
-		border: 1px solid rgba(99, 116, 152, 0.4);
-		font-family: 'Poppins', sans-serif;
-		text-transform: uppercase;
-		letter-spacing: 2px;
+
+	.projects a:hover img {
+		transform: scale(1.05);
+	}
+
+	.title {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.9rem;
+		margin: 1.3rem 0 0.5rem;
+	}
+
+	.title h3 {
+		font-size: clamp(1.5rem, 2.2vw, 2rem);
+		font-weight: 700;
+		text-decoration: underline 3px transparent;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 0.2s;
+	}
+
+	.projects a:hover h3 {
+		text-decoration-color: var(--accent);
+	}
+
+	.title span {
+		padding: 0.15rem 0.6rem;
+		border-radius: 0.4rem;
+		background: var(--pop);
+		color: #fff;
+		font-size: 0.875rem;
 		font-weight: 600;
-		margin-top: 32px;
-		cursor: pointer;
-		box-shadow: inset 0px 0px 0px rgba(99, 116, 152, 0.2);
-		transition: all 0.4s ease;
 	}
-	.contact-btn:hover {
-		border: 1px solid rgba(99, 116, 152, 0.1);
-		box-shadow: inset 0px -80px 0px rgba(99, 116, 152, 0.1);
-		transform: translateY(-5px);
+
+	.projects p {
+		max-width: 34rem;
+		color: var(--muted);
 	}
-	@media screen and (max-width: 799px) {
-		.contact-btn {
-			margin-top: 16px;
+
+	/* languages */
+	.languages-wrap {
+		background: #fff;
+	}
+
+	.languages {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.languages a {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2.5rem;
+		padding: 1.25rem;
+		border-radius: 1rem;
+		background: var(--paper);
+		font-family: var(--display);
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+		transition:
+			background-color 0.25s,
+			color 0.25s;
+	}
+
+	.languages a:hover,
+	.languages a:focus-visible {
+		background: var(--brand);
+		color: var(--on-brand);
+	}
+
+	.languages :global(svg) {
+		width: 3.25rem;
+		height: 3.25rem;
+		margin-left: -0.3rem;
+		fill: var(--brand);
+		transition: fill 0.25s;
+	}
+
+	.languages a:hover :global(svg),
+	.languages a:focus-visible :global(svg) {
+		fill: currentColor;
+	}
+
+	/* about */
+	.about {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: 2rem;
+	}
+
+	.lead {
+		max-width: 32em;
+		font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem;
+		margin: 3rem 0 0;
+		padding-top: 1.5rem;
+		border-top: 2px solid var(--ink);
+	}
+
+	dt {
+		color: var(--muted);
+	}
+
+	dd {
+		margin: 0.2rem 0 0;
+		font-weight: 600;
+	}
+
+	/* contact */
+	footer {
+		background: var(--main);
+		color: var(--paper);
+	}
+
+	.footer-inner {
+		width: var(--page);
+		margin: 0 auto;
+		padding: clamp(4rem, 8vw, 7.5rem) 0 2rem;
+	}
+
+	footer h2 {
+		margin-bottom: 2rem;
+		font-size: clamp(2.8rem, 7.5vw, 7rem);
+	}
+
+	.base {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		margin-top: clamp(4rem, 8vw, 7rem);
+		padding-top: 1.5rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.25);
+		font-size: 0.95rem;
+	}
+
+	.base ul {
+		display: flex;
+		gap: 0.5rem;
+		margin-right: -0.6rem;
+	}
+
+	.base ul a {
+		display: block;
+		padding: 0.6rem;
+		transition: color 0.2s;
+	}
+
+	.base ul a:hover {
+		color: var(--accent);
+	}
+
+	.base :global(svg) {
+		display: block;
+		width: 1.75rem;
+		height: 1.75rem;
+		fill: currentColor;
+	}
+
+	@media (max-width: 1000px) {
+		.languages {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
-	/* about css end */
 
-	/* scroll reveal css*/
+	@media (max-width: 760px) {
+		.hero-inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 3rem;
+			padding: 2rem 0 3rem;
+		}
 
-	.about-content span {
-		color: hsla(0, 0%, 0%, 0.2);
-		background-clip: text;
-		background-repeat: no-repeat;
-		background-size: 0% 100%;
-		background-image: linear-gradient(90deg, #637498, #637498);
-		animation: about-content linear forwards;
-		animation-timeline: view(y);
-	}
+		h1 {
+			font-size: clamp(3.4rem, 19vw, 6.5rem);
+		}
 
-	.about-content h2 span {
-		animation-range-start: cover 20vh;
-		animation-range-end: cover 30vh;
-	}
+		.portrait {
+			width: 100%;
+			max-width: 26rem;
+			aspect-ratio: 1;
+		}
 
-	.about-content p span {
-		animation-range-start: cover 22.5vh;
-		animation-range-end: cover 50vh;
-	}
-
-	@keyframes about-content {
-		to {
-			background-size: 100% 100%;
+		.projects,
+		.about,
+		dl {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-	/* scroll reveal css end */
+
+	@media (max-width: 480px) {
+		.languages {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.roles > div {
+			animation: none;
+		}
+
+		.shot img {
+			transition: none;
+		}
+	}
 </style>
